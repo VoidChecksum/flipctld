@@ -1,0 +1,36 @@
+{
+  "app": "ping",
+  "title": "Ping",
+  "description": "ICMP reachability check",
+  "menu": [
+    {"label": "Quick ping (1.1.1.1)", "action": "quick"},
+    {"label": "Custom ping", "action": "custom"},
+    {
+      "label": "Presets",
+      "items": [
+        {"label": "Gateway burst", "action": "gateway"},
+        {"label": "Localhost", "action": "localhost"}
+      ]
+    }
+  ],
+  "actions": {
+    "quick": {
+      "command": ["ping", "-c", "3", "1.1.1.1"]
+    },
+    "custom": {
+      "form": [
+        {"id": "host", "type": "text", "label": "Host", "default": "1.1.1.1"},
+        {"id": "count", "type": "int", "label": "Count", "default": 3, "min": 1, "max": 50},
+        {"id": "interval", "type": "enum", "label": "Interval", "options": ["0.2", "0.5", "1"], "default": "1"},
+        {"id": "numeric", "type": "toggle", "label": "Numeric only", "default": true, "flag": "-n"}
+      ],
+      "command": ["ping", "-c", "{count}", "-i", "{interval}", "{numeric}", "{host}"]
+    },
+    "gateway": {
+      "command": ["ping", "-c", "10", "-i", "0.2", "192.168.1.1"]
+    },
+    "localhost": {
+      "command": ["ping", "-c", "2", "127.0.0.1"]
+    }
+  }
+}

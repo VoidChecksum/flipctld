@@ -1,0 +1,19 @@
+{
+  "app": "traceroute",
+  "title": "Traceroute",
+  "description": "Path discovery to a host",
+  "menu": [
+    {"label": "Trace to host", "action": "trace"}
+  ],
+  "actions": {
+    "trace": {
+      "form": [
+        {"id": "host", "type": "text", "label": "Host", "default": "1.1.1.1"},
+        {"id": "maxhops", "type": "int", "label": "Max hops", "default": 30, "min": 1, "max": 64, "step": 5},
+        {"id": "icmp", "type": "toggle", "label": "Use ICMP", "default": false, "flag": "-I"},
+        {"id": "noresolve", "type": "toggle", "label": "No DNS", "default": true, "flag": "-n"}
+      ],
+      "command": ["traceroute", "-m", "{maxhops}", "{icmp}", "{noresolve}", "{host}"]
+    }
+  }
+}

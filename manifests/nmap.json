@@ -1,0 +1,27 @@
+{
+  "app": "nmap",
+  "title": "Nmap",
+  "description": "Network scanner",
+  "menu": [
+    {"label": "Scan host", "action": "scan"},
+    {"label": "Ping sweep /24", "action": "sweep"}
+  ],
+  "actions": {
+    "scan": {
+      "form": [
+        {"id": "target", "type": "text", "label": "Target", "default": "127.0.0.1"},
+        {"id": "scantype", "type": "enum", "label": "Scan type", "options": ["-sT", "-sS", "-sU", "-sn"], "default": "-sT"},
+        {"id": "ports", "type": "text", "label": "Ports", "default": "1-1024"},
+        {"id": "fast", "type": "toggle", "label": "Fast (-T4)", "default": true, "flag": "-T4"},
+        {"id": "services", "type": "toggle", "label": "Service det.", "default": false, "flag": "-sV"}
+      ],
+      "command": ["nmap", "{scantype}", "-p", "{ports}", "{fast}", "{services}", "{target}"]
+    },
+    "sweep": {
+      "form": [
+        {"id": "net", "type": "text", "label": "Network", "default": "192.168.1.0/24"}
+      ],
+      "command": ["nmap", "-sn", "{net}"]
+    }
+  }
+}
